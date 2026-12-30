@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year Shunu 💕</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Dancing Script, Pacifico & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 50%, #f9a8d4 100%);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Mobile-First Centered App Shell */
+    #app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      max-height: 920px;
+      background: linear-gradient(180deg, #fff0f6 0%, #ffe3ee 52%, #ffd6e7 100%);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(190, 24, 93, 0.22);
+    }
+
+    @media (min-width: 450px) {
+      #app-shell {
+        height: 94dvh;
+        border-radius: 36px;
+        border: 6px solid rgba(255, 255, 255, 0.85);
+      }
+    }
+
+    .font-cursive { font-family: 'Dancing Script', cursive; }
+    .font-pacifico { font-family: 'Pacifico', cursive; }
+    .font-cute { font-family: 'Quicksand', sans-serif; }
+
+    /* Page System & Smooth Transitions */
+    .page {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 22px 26px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      z-index: 10;
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      z-index: 20;
+    }
+
+    /* Full-bleed override for photo pages (Pages 7 & 8) */
+    .page.page-fullbleed {
+      padding: 0 !important;
+      overflow: hidden !important;
+      justify-content: space-between;
+    }
+
+    /* Cute Pastel Button Styles */
+    .btn-cute {
+      background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.32), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-cute:hover { transform: translateY(-2px) scale(1.02); }
+    .btn-cute:active { transform: scale(0.95); }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.88);
+      color: #be185d;
+      border: 2px solid #f9a8d4;
+      box-shadow: 0 6px 16px rgba(244, 114, 182, 0.2);
+      transition: transform 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-soft:hover { background: #fff5f8; transform: translateY(-2px); }
+    .btn-soft:active { transform: scale(0.96); }
+
+    /* Soft Glass / Paper Card */
+    .cute-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid rgba(249, 168, 212, 0.65);
+      box-shadow: 0 12px 30px rgba(219, 39, 119, 0.12);
+    }
+
+    /* Polaroid Sticker Frame for Photos (Pages 7 & 8) */
+    .polaroid-sticker {
+      position: absolute;
+      bottom: 90px;
+      left: 20px;
+      width: 115px;
+      height: 145px;
+      background: #ffffff;
+      padding: 6px 6px 22px 6px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34), 0 0 0 2px rgba(255, 255, 255, 0.92);
+      transform: rotate(-4deg);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      z-index: 25;
+      cursor: pointer;
+    }
+    .polaroid-sticker:hover {
+      transform: rotate(0deg) scale(1.04);
+    }
+    .polaroid-sticker-inner {
+      width: 100%;
+      flex: 1;
+      border-radius: 9px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .polaroid-sticker-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* Full-bleed background photo container for Pages 7 & 8 */
+    .photo-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      z-index: 0;
+    }
+
+    /* Hide upload/edit pills when viewing/sharing mode is on */
+    body.view-mode .edit-control {
+      display: none !important;
+    }
+
+    /* Page 5 Sad Vibe Background */
+    .sad-bg {
+      background: linear-gradient(180deg, #dbeafe 0%, #e0e7ff 45%, #e9d5ff 100%) !important;
+    }
+
+    /* Page 6 Extra Lovely Glowing Pink Background */
+    .lovely-bg {
+      background: radial-gradient(circle at top, #ffe4e6 0%, #fecdd3 35%, #fbcfe8 70%, #f9a8d4 100%) !important;
+    }
+
+    /* Page 12 Dreamy Pink & Rose-Gold Closing Background */
+    .dreamy-bg {
+      background: linear-gradient(160deg, #fff1f2 0%, #ffe4e6 35%, #fbcfe8 70%, #fde68a 100%) !important;
+    }
+
+    /* Floating Hearts & Sparkles Background */
+    #ambient-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(-110dvh) rotate(25deg) scale(1.1); opacity: 0; }
+    }
+
+    /* Gentle Raindrops for Page 5 */
+    .raindrop {
+      position: absolute;
+      top: -24px;
+      font-size: 16px;
+      opacity: 0;
+      animation: rainFall linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rainFall {
+      0% { transform: translateY(0); opacity: 0; }
+      15% { opacity: 0.75; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(105dvh); opacity: 0; }
+    }
+
+    /* Bounce & Pulse Animations */
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-bounce-soft {
+      animation: gentleBounce 2.8s ease-in-out infinite;
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(0) translate(-50%, -50%); opacity: 1; }
+      100% { transform: scale(1.8) translate(-50%, -140%); opacity: 0; }
+    }
+    .pop-heart {
+      position: absolute;
+      font-size: 24px;
+      pointer-events: none;
+      z-index: 50;
+      animation: heartPop 1.2s ease-out forwards;
+    }
+
+    /* Glowing Script Heading on Photo Pages */
+    .photo-heading {
+      text-shadow: 0 3px 16px rgba(236, 72, 153, 0.75), 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Hide scrollbar cleanly inside pages */
+    .page::-webkit-scrollbar { width: 0px; background: transparent; }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile-First App Container -->
+  <div id="app-shell">
+
+    <!-- Discreet Top Page Indicator -->
+    <div id="page-indicator" class="absolute top-3 right-4 z-40 px-2.5 py-1 rounded-full bg-white/75 backdrop-blur-sm text-[11px] font-bold text-pink-600 shadow-sm border border-pink-200 pointer-events-none">
+      1 / 11
+    </div>
+
+    <!-- One-tap View / Edit Mode Toggle (shown on photo pages 7 and 9) -->
+    <button id="view-mode-toggle" onclick="toggleViewMode()" class="hidden absolute top-3 left-4 z-40 px-2.5 py-1 rounded-full bg-white/80 backdrop-blur-sm text-[10px] font-bold text-pink-600 shadow-sm border border-pink-200">
+      👁️ Hide Buttons
+    </button>
+
+    <!-- Ambient Floating Hearts & Sparkles Layer -->
+    <div id="ambient-layer" aria-hidden="true"></div>
+
+    <!-- Copy Toast Feedback -->
+    <div id="copy-toast" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-pink-600 text-white text-xs font-bold shadow-lg whitespace-nowrap">
+      Copied "Anshisbest"! 💕
+    </div>
+
+    <!-- Hidden File Input for Swapping Real Photos on Pages 7, 8, 9 -->
+    <input type="file" id="photo-uploader" accept="image/*" class="hidden" />
+
+    <!-- ================================================================ -->
+    <!-- PAGE 1: WELCOME -->
+    <!-- ================================================================ -->
+    <section id="page-1" class="page active text-center">
+      <div class="pt-6 text-3xl animate-bounce-soft">🎀 ✨ 💕</div>
+
+      <div class="my-auto flex flex-col items-center gap-5 px-2">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-pink-200 text-pink-600 text-xs font-bold tracking-wide shadow-sm">
+          <span>💖</span> <span>A Little Surprise For You</span> <span>💖</span>
+        </div>
+
+        <h1 class="font-pacifico text-4xl sm:text-5xl text-pink-600 leading-tight drop-shadow-sm">
+          Happy new year<br />Shunu
+        </h1>
+
+        <p class="font-cursive text-2xl sm:text-3xl text-rose-500 leading-snug max-w-[300px]">
+          Wishing you a happy new year ahead of course with me
+        </p>
+
+        <div class="flex items-center gap-3 text-2xl mt-2">
+          <span>🌸</span><span>🥂</span><span>✨</span><span>💗</span><span>🌸</span>
+        </div>
+      </div>
+
+      <button onclick="goToPage(2)" class="btn-cute w-full max-w-[260px] py-3.5 rounded-full font-bold text-lg flex items-center justify-center gap-2">
+        <span>Next</span><span>→</span>
+      </button>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 2: SWEET LETTER -->
+    <!-- ================================================================ -->
+    <section id="page-2" class="page text-center">
+      <div class="pt-4 text-2xl">🎀 💌 ✨</div>
+
+      <div class="my-auto w-full relative">
+        <span class="absolute -top-4 -left-2 text-2xl rotate-[-15deg]">🌸</span>
+        <span class="absolute -top-4 -right-2 text-2xl rotate-[15deg]">✨</span>
+        <span class="absolute -bottom-4 -left-2 text-2xl">💖</span>
+        <span class="absolute -bottom-4 -right-2 text-2xl">🎀</span>
+
+        <div class="cute-card rounded-3xl px-6 py-9 space-y-5 relative">
+          <div class="text-xs uppercase tracking-[0.22em] text-pink-400 font-bold">For My Bestie</div>
+          <p class="font-cursive text-3xl text-pink-600 leading-snug">
+            love you so much my dear bestie
+          </p>
+          <div class="w-16 h-0.5 bg-pink-200 mx-auto rounded-full"></div>
+          <p class="font-cursive text-2xl text-rose-500 leading-snug">
+            thank you for being with me
+          </p>
+          <p class="font-cursive text-2xl text-rose-500 leading-snug">
+            thank you for everything
+          </p>
+          <p class="font-cursive text-3xl text-pink-600 font-bold pt-1">
+            you are the best 💕
+          </p>
+        </div>
+      </div>
+
+      <button onclick="goToPage(3)" class="btn-cute w-full max-w-[260px] py-3.5 rounded-full font-bold text-lg flex items-center justify-center gap-2">
+        <span>Next</span><span>→</span>
+      </button>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 3: MENU HUB -->
+    <!-- ================================================================ -->
+    <section id="page-3" class="page text-center">
+      <div class="pt-3 flex flex-col items-center gap-2">
+        <!-- Cute Bear & Heart Inline SVG Sticker -->
+        <svg viewBox="0 0 120 100" class="w-28 h-24 animate-bounce-soft drop-shadow-md">
+          <circle cx="34" cy="28" r="14" fill="#d9a077" />
+          <circle cx="34" cy="28" r="8" fill="#f9a8d4" />
+          <circle cx="86" cy="28" r="14" fill="#d9a077" />
+          <circle cx="86" cy="28" r="8" fill="#f9a8d4" />
+          <ellipse cx="60" cy="52" rx="34" ry="29" fill="#e6b089" />
+          <circle cx="40" cy="58" r="6" fill="#f472b6" opacity="0.55" />
+          <circle cx="80" cy="58" r="6" fill="#f472b6" opacity="0.55" />
+          <circle cx="47" cy="48" r="3.5" fill="#4a2c2a" />
+          <circle cx="73" cy="48" r="3.5" fill="#4a2c2a" />
+          <ellipse cx="60" cy="57" rx="10" ry="7" fill="#fff5f8" />
+          <circle cx="60" cy="55" r="2.8" fill="#4a2c2a" />
+          <path d="M55,59 Q60,64 65,59" stroke="#4a2c2a" stroke-width="2" fill="none" stroke-linecap="round" />
+          <path d="M60,92 C60,92 40,79 40,68 C40,62 45,58 50,58 C54,58 58,61 60,64 C62,61 66,58 70,58 C75,58 80,62 80,68 C80,79 60,92 60,92 Z" fill="#ec4899" stroke="#fff" stroke-width="2" />
+        </svg>
+
+        <h2 class="font-pacifico text-2xl sm:text-3xl text-pink-600 leading-snug px-2">
+          You are so special to me
+        </h2>
+        <p class="text-xs text-rose-400 font-semibold">Pick where you want to go next ✨</p>
+      </div>
+
+      <div class="w-full flex flex-col gap-3.5 my-auto">
+        <button onclick="goToPage(4)" class="btn-soft w-full py-4 px-5 rounded-2xl font-bold text-base flex items-center justify-between">
+          <span class="flex items-center gap-3"><span class="text-xl">💌</span> Do you love me?</span>
+          <span class="text-pink-400">→</span>
+        </button>
+
+        <button onclick="goToPage(7)" class="btn-soft w-full py-4 px-5 rounded-2xl font-bold text-base flex items-center justify-between">
+          <span class="flex items-center gap-3"><span class="text-xl">📸</span> Just us</span>
+          <span class="text-pink-400">→</span>
+        </button>
+
+        <button onclick="goToPage(10)" class="btn-soft w-full py-4 px-5 rounded-2xl font-bold text-base flex items-center justify-between">
+          <span class="flex items-center gap-3"><span class="text-xl">✨</span> Everything</span>
+          <span class="text-pink-400">→</span>
+        </button>
+
+        <button onclick="goToPage(12)" class="btn-cute w-full py-4 px-5 rounded-2xl font-bold text-base flex items-center justify-between">
+          <span class="flex items-center gap-3"><span class="text-xl">🎀</span> The end</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <div class="text-xs text-pink-400 font-medium">Made with all my heart 💕</div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 4: DO YOU LOVE ME? (MOVING "NO" BUTTON) -->
+    <!-- ================================================================ -->
+    <section id="page-4" class="page text-center">
+      <div class="pt-6 text-4xl animate-bounce-soft">🥺💖</div>
+
+      <div class="my-auto w-full flex flex-col items-center gap-6">
+        <h2 class="font-pacifico text-4xl text-pink-600 drop-shadow-sm">
+          Do you love me?
+        </h2>
+        <p id="p4-hint" class="text-xs text-rose-400 font-semibold h-4"></p>
+
+        <div id="p4-arena" class="relative w-full h-56 flex flex-col items-center justify-center gap-4">
+          <button onclick="goToPage(6)" class="btn-cute w-44 py-3.5 rounded-full font-bold text-lg z-20">
+            Yes 💖
+          </button>
+
+          <button id="btn-no" onclick="handleNoClick()" class="btn-soft w-44 py-3 rounded-full font-bold text-base z-20 transition-all duration-200">
+            No 🙈
+          </button>
+        </div>
+      </div>
+
+      <div class="text-xs text-pink-400 font-medium pb-2">Choose wisely hehe 💕</div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 5: SAD PAGE -->
+    <!-- ================================================================ -->
+    <section id="page-5" class="page sad-bg text-center">
+      <div id="rain-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+      <div class="pt-8 text-5xl z-10">🥺💔</div>
+
+      <div class="my-auto w-full z-10">
+        <div class="bg-white/75 backdrop-blur-md border-2 border-indigo-200 rounded-3xl px-6 py-9 shadow-lg space-y-5">
+          <p class="font-cursive text-3xl text-indigo-700 leading-snug">
+            why dont you love am i a bad boy. 🥺😢
+          </p>
+          <div class="w-16 h-0.5 bg-indigo-200 mx-auto rounded-full"></div>
+          <p class="font-cursive text-3xl text-rose-500 font-bold">
+            I love you forever. 💔
+          </p>
+          <div class="text-2xl flex justify-center gap-3 pt-1">
+            <span>🌧️</span><span>😢</span><span>🫶</span>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="goToPage(4)" class="z-10 btn-soft w-full max-w-[240px] py-3.5 rounded-full font-bold text-base border-indigo-300 text-indigo-700">
+        ← Back
+      </button>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 6: EXTRA LOVELY "I LOVE YOU MORE" -->
+    <!-- ================================================================ -->
+    <section id="page-6" class="page lovely-bg text-center">
+      <div class="pt-6 text-4xl animate-bounce-soft">💖🥰💕</div>
+
+      <div class="my-auto w-full">
+        <div class="cute-card rounded-3xl px-6 py-10 space-y-5 border-pink-300 relative overflow-hidden">
+          <span class="absolute top-3 left-4 text-2xl">💗</span>
+          <span class="absolute top-3 right-4 text-2xl">💓</span>
+          <span class="absolute bottom-3 left-4 text-2xl">🌸</span>
+          <span class="absolute bottom-3 right-4 text-2xl">✨</span>
+
+          <h2 class="font-pacifico text-3xl sm:text-4xl text-pink-600 leading-snug">
+            aww i love you more
+          </h2>
+          <p class="font-cursive text-3xl text-rose-500 font-bold">
+            thank you soo much 💕
+          </p>
+          <button onclick="triggerHeartBurst(6)" class="mt-2 px-4 py-1.5 rounded-full bg-pink-100 text-pink-600 text-xs font-bold border border-pink-200 hover:bg-pink-200 transition">
+            Tap for more love 💖
+          </button>
+        </div>
+      </div>
+
+      <button onclick="goToPage(3)" class="btn-cute w-full max-w-[240px] py-3.5 rounded-full font-bold text-base">
+        ← Back
+      </button>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 7: PHOTO "YOU" -->
+    <!-- ================================================================ -->
+    <section id="page-7" class="page page-fullbleed text-center relative bg-pink-200 overflow-hidden">
+      <img id="p7-bg-img" src="image_d99ca1.jpg" alt="Shunu Background" class="photo-bg-img" onerror="this.style.display='none'; document.getElementById('p7-bg-fallback').classList.remove('hidden');" />
+      <div id="p7-bg-fallback" class="hidden absolute inset-0 z-0 bg-gradient-to-br from-pink-300 via-rose-200 to-fuchsia-200 flex flex-col items-center justify-center p-6 text-pink-800/85">
+        <span class="text-5xl mb-3">📸</span>
+        <p class="font-bold text-sm">Tap "BG" to pick your first photo</p>
+        <p class="text-[11px] mt-1 opacity-80">Photos stay saved on your phone</p>
+      </div>
+
+      <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/50 pointer-events-none z-10"></div>
+
+      <div class="relative z-20 w-full pt-11 px-4 flex flex-col items-center gap-1">
+        <h2 class="font-pacifico text-5xl text-white photo-heading">You</h2>
+        <span class="edit-control text-[10px] text-white/90 bg-black/30 px-2.5 py-0.5 rounded-full backdrop-blur-sm">
+          Tap BG / Sticker to pick photos from your phone
+        </span>
+      </div>
+
+      <div class="polaroid-sticker" onclick="triggerUpload('p7-sticker-img', 'p7-sticker-fallback', 'p7_sticker')">
+        <div class="polaroid-sticker-inner">
+          <img id="p7-sticker-img" src="image_d99c82.jpg" alt="Shunu Sticker" onerror="this.style.display='none'; document.getElementById('p7-sticker-fallback').classList.remove('hidden');" />
+          <div id="p7-sticker-fallback" class="hidden text-center p-2 text-[10px] font-bold text-pink-600 leading-tight">
+            Tap to add sticker photo 🎀
+          </div>
+        </div>
+        <div class="text-[10px] font-bold text-pink-500 mt-1 text-center">Cutie 💕</div>
+      </div>
+
+      <div class="edit-control absolute top-11 left-4 z-30 flex flex-col gap-1.5">
+        <button onclick="triggerUpload('p7-bg-img', 'p7-bg-fallback', 'p7_bg')" class="px-2.5 py-1 rounded-full bg-white/85 text-[10px] font-bold text-pink-600 shadow backdrop-blur-sm">
+          🖼️ BG
+        </button>
+        <button onclick="triggerUpload('p7-sticker-img', 'p7-sticker-fallback', 'p7_sticker')" class="px-2.5 py-1 rounded-full bg-white/85 text-[10px] font-bold text-pink-600 shadow backdrop-blur-sm">
+          📎 Sticker
+        </button>
+      </div>
+
+      <div class="relative z-20 w-full pb-6 px-6 flex justify-center">
+        <button onclick="goToPage(9)" class="btn-cute w-full max-w-[240px] py-3.5 rounded-full font-bold text-lg">
+          Next →
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 9: "JUST US" CARD -->
+    <!-- ================================================================ -->
+    <section id="page-9" class="page text-center">
+      <div class="pt-6 flex flex-col items-center">
+        <h2 class="font-pacifico text-4xl text-pink-500 drop-shadow-sm">Just Us 💕</h2>
+      </div>
+
+      <div class="my-auto w-full">
+        <div class="bg-white rounded-3xl p-3 shadow-xl border-2 border-pink-200 relative">
+          <button onclick="triggerUpload('p9-img', 'p9-fallback', 'p9_photo')" class="edit-control absolute top-5 right-5 z-20 px-2.5 py-1 rounded-full bg-white/85 text-[10px] font-bold text-pink-600 shadow">
+            🖼️ Photo
+          </button>
+
+          <div class="w-full h-80 sm:h-96 rounded-2xl overflow-hidden bg-pink-50 flex items-center justify-center">
+            <img id="p9-img" src="watermarked_img_4895532975108506133.png" alt="Just Us" class="w-full h-full object-cover object-center" onerror="this.style.display='none'; document.getElementById('p9-fallback').classList.remove('hidden');" />
+            <div id="p9-fallback" class="hidden flex flex-col items-center justify-center p-6 text-pink-500">
+              <span class="text-5xl mb-2">💞</span>
+              <p class="font-bold text-sm">Tap "Photo" to load your Just Us picture</p>
+            </div>
+          </div>
+
+          <div class="pt-4 pb-2">
+            <p class="font-bold text-xl text-gray-800">Meh &amp; Bestu ❤️</p>
+            <p class="text-xs text-pink-500 font-semibold mt-0.5">Always Together</p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="goToPage(3)" class="btn-soft w-full max-w-[240px] py-3.5 rounded-full font-bold text-base">
+        ← Back
+      </button>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 10: A NEW YEAR STARTS NOW -->
+    <!-- ================================================================ -->
+    <section id="page-10" class="page text-center">
+      <div class="pt-4 text-3xl animate-bounce-soft">🎆 ✨ 🎀</div>
+
+      <div class="my-auto w-full">
+        <div class="cute-card rounded-3xl px-6 py-7 space-y-4">
+          <h2 class="font-pacifico text-3xl text-pink-600 leading-snug">
+            A new year starts now
+          </h2>
+          <div class="w-16 h-0.5 bg-pink-200 mx-auto rounded-full"></div>
+          <p class="text-[15px] text-rose-700 leading-relaxed font-medium">
+            Hello my cutiee girl this year is ending and you are the best person i have met this year. there were many things that have happened in this year many bad things many good things but lets hope this next year goes better. I just wish we can stay together forever this year next year and forever
+          </p>
+          <div class="text-xl flex justify-center gap-2 pt-1">
+            <span>🌸</span><span>💖</span><span>🥂</span><span>💖</span><span>🌸</span>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="goToPage(11)" class="btn-cute w-full max-w-[260px] py-3.5 rounded-full font-bold text-lg">
+        Next →
+      </button>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 11: ALWAYS HERE FOR YOU -->
+    <!-- ================================================================ -->
+    <section id="page-11" class="page text-center">
+      <div class="pt-3 flex items-center gap-2 text-2xl">
+        <span>☁️</span><span>🧸</span><span>✨</span>
+      </div>
+
+      <div class="my-auto w-full">
+        <div class="cute-card rounded-3xl px-6 py-7 space-y-4 relative">
+          <h2 class="font-pacifico text-3xl text-pink-600 leading-snug">
+            Always Here For You 💕
+          </h2>
+          <div class="w-16 h-0.5 bg-pink-200 mx-auto rounded-full"></div>
+
+          <div class="text-[15px] text-rose-700 font-semibold leading-relaxed space-y-3">
+            <p>i know you are having a harsh time but always remember even if no one is with you i will support you ✨</p>
+            <p>I will always support my princess dont be so sad okay babyy ✨</p>
+            <p>you have done nothing wrong and thats enough</p>
+            <p class="text-pink-600 font-bold text-lg">you are the best ✨</p>
+          </div>
+
+          <div class="text-3xl pt-1">🧸💗🧸</div>
+        </div>
+      </div>
+
+      <button onclick="goToPage(3)" class="btn-soft w-full max-w-[240px] py-3.5 rounded-full font-bold text-base">
+        ← Back
+      </button>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 12: AT THE END (SHAYRI & COPY BADGE) -->
+    <!-- ================================================================ -->
+    <section id="page-12" class="page dreamy-bg text-center">
+      <div class="pt-4 text-3xl animate-bounce-soft">💖 ✨ 🎀</div>
+
+      <div class="my-auto w-full">
+        <div class="cute-card rounded-3xl px-6 py-7 space-y-3.5 border-rose-300 shadow-xl">
+          <h2 class="font-pacifico text-3xl text-pink-600">At the End</h2>
+          <div class="w-16 h-0.5 bg-rose-200 mx-auto rounded-full"></div>
+
+          <div class="text-[15px] text-rose-700 font-medium leading-relaxed space-y-2">
+            <p class="font-bold text-pink-600">Last thing</p>
+            <p>i wrote a shayri for you my kuchu puchu</p>
+            <p>Yaha par nhi hai aap apni chat pe aake</p>
+
+            <button onclick="copySecretCode()" class="inline-flex items-center gap-2 px-5 py-2 my-1 rounded-full bg-gradient-to-r from-pink-500 to-rose-400 text-white font-bold text-base shadow-md active:scale-95 transition">
+              <span>Anshisbest</span>
+              <span class="text-xs opacity-90">📋</span>
+            </button>
+            <p class="text-[11px] text-pink-400 -mt-1">Tap to copy</p>
+
+            <p>ye lik do fir sunaunga</p>
+            <p>thank you for reading it all</p>
+            <p>it ends here</p>
+            <p>byee byee</p>
+            <p class="font-cursive text-3xl text-pink-600 font-bold pt-1">love youu 💕</p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="goToPage(3)" class="btn-cute w-full max-w-[240px] py-3.5 rounded-full font-bold text-base">
+        ← Back
+      </button>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. NAVIGATION SYSTEM (11 PAGES, SKIPPING REMOVED PAGE 8)
+    // =========================================================================
+    const pageOrder = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12];
+    const TOTAL_PAGES = pageOrder.length;
+    let currentPage = 1;
+    let noClickCount = 0;
+    let uploadTarget = null;
+
+    function goToPage(pageNum) {
+      if (!pageOrder.includes(pageNum)) return;
+      const nextEl = document.getElementById(`page-${pageNum}`);
+      if (!nextEl) return;
+
+      document.querySelectorAll('.page').forEach((el) => el.classList.remove('active'));
+      nextEl.classList.add('active');
+      nextEl.scrollTop = 0;
+      currentPage = pageNum;
+
+      const displayIndex = pageOrder.indexOf(currentPage) + 1;
+      document.getElementById('page-indicator').textContent = `${displayIndex} / ${TOTAL_PAGES}`;
+
+      const toggleBtn = document.getElementById('view-mode-toggle');
+      toggleBtn.classList.toggle('hidden', ![7, 9].includes(currentPage));
+
+      if (currentPage === 4) resetNoButton();
+      if (currentPage === 6) triggerHeartBurst(6);
+    }
+
+    // =========================================================================
+    // 2. PAGE 4 MOVING "NO" BUTTON LOGIC
+    // =========================================================================
+    function resetNoButton() {
+      noClickCount = 0;
+      const btnNo = document.getElementById('btn-no');
+      const hint = document.getElementById('p4-hint');
+      btnNo.style.position = '';
+      btnNo.style.left = '';
+      btnNo.style.top = '';
+      btnNo.style.transform = '';
+      hint.textContent = '';
+    }
+
+    function handleNoClick() {
+      noClickCount++;
+      const arena = document.getElementById('p4-arena');
+      const btnNo = document.getElementById('btn-no');
+      const hint = document.getElementById('p4-hint');
+
+      const hints = [
+        'Are you sure? 🥺',
+        'Try catching it hehe 💕',
+        'Nope, not allowed! 🙈',
+        'Fine... going to the sad page 😢'
+      ];
+
+      if (noClickCount >= 4) {
+        goToPage(5);
+        return;
+      }
+
+      hint.textContent = hints[noClickCount - 1] || '';
+      const maxX = Math.max(20, arena.clientWidth - btnNo.offsetWidth - 16);
+      const maxY = Math.max(20, arena.clientHeight - btnNo.offsetHeight - 16);
+      const randX = Math.floor(Math.random() * maxX);
+      const randY = Math.floor(Math.random() * maxY);
+
+      btnNo.style.position = 'absolute';
+      btnNo.style.left = `${randX}px`;
+      btnNo.style.top = `${randY}px`;
+    }
+
+    // =========================================================================
+    // 3. HEART BURST ANIMATION (PAGE 6)
+    // =========================================================================
+    function triggerHeartBurst(pageNum) {
+      const page = document.getElementById(`page-${pageNum}`);
+      if (!page) return;
+      const emojis = ['💖', '💕', '💗', '✨', '🌸'];
+      for (let i = 0; i < 10; i++) {
+        const el = document.createElement('span');
+        el.className = 'pop-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = `${20 + Math.random() * 60}%`;
+        el.style.top = `${35 + Math.random() * 35}%`;
+        page.appendChild(el);
+        setTimeout(() => el.remove(), 1250);
+      }
+    }
+
+    // =========================================================================
+    // 4. VIEW / EDIT MODE TOGGLE & LOCALSTORAGE PHOTO UPLOADER
+    // =========================================================================
+    function toggleViewMode() {
+      document.body.classList.toggle('view-mode');
+      const btn = document.getElementById('view-mode-toggle');
+      const isHidden = document.body.classList.contains('view-mode');
+      btn.textContent = isHidden ? '✏️ Show Buttons' : '👁️ Hide Buttons';
+    }
+
+    function triggerUpload(imgId, fallbackId, storageKey) {
+      uploadTarget = { imgId, fallbackId, storageKey };
+      const input = document.getElementById('photo-uploader');
+      input.value = '';
+      input.click();
+    }
+
+    document.getElementById('photo-uploader').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !uploadTarget) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        applyPhoto(uploadTarget.imgId, uploadTarget.fallbackId, dataUrl);
+        try {
+          localStorage.setItem(uploadTarget.storageKey, dataUrl);
+        } catch (_) {
+          // Ignore storage quota errors on very large images
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function applyPhoto(imgId, fallbackId, src) {
+      const img = document.getElementById(imgId);
+      const fallback = document.getElementById(fallbackId);
+      if (!img) return;
+      img.src = src;
+      img.style.display = 'block';
+      if (fallback) fallback.classList.add('hidden');
+    }
+
+    function loadSavedPhotos() {
+      const slots = [
+        ['p7-bg-img', 'p7-bg-fallback', 'p7_bg'],
+        ['p7-sticker-img', 'p7-sticker-fallback', 'p7_sticker'],
+        ['p9-img', 'p9-fallback', 'p9_photo']
+      ];
+      slots.forEach(([imgId, fallbackId, key]) => {
+        try {
+          const saved = localStorage.getItem(key);
+          if (saved) applyPhoto(imgId, fallbackId, saved);
+        } catch (_) {}
+      });
+    }
+
+    // =========================================================================
+    // 5. COPY SECRET CODE (PAGE 12)
+    // =========================================================================
+    function copySecretCode() {
+      const code = 'Anshisbest';
+      const toast = document.getElementById('copy-toast');
+      const showToast = () => {
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 1800);
+      };
+
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+      showToast();
+    }
+
+    // =========================================================================
+    // 6. AMBIENT FLOATING HEARTS & PAGE 5 RAINDROPS
+    // =========================================================================
+    function initAmbientEffects() {
+      const ambient = document.getElementById('ambient-layer');
+      const glyphs = ['💕', '✨', '🌸', '💗', '🎀'];
+      for (let i = 0; i < 14; i++) {
+        const item = document.createElement('span');
+        item.className = 'float-item';
+        item.textContent = glyphs[i % glyphs.length];
+        item.style.left = `${Math.random() * 94}%`;
+        item.style.fontSize = `${14 + Math.random() * 12}px`;
+        item.style.animationDuration = `${7 + Math.random() * 7}s`;
+        item.style.animationDelay = `${Math.random() * 6}s`;
+        ambient.appendChild(item);
+      }
+
+      const rainLayer = document.getElementById('rain-layer');
+      for (let i = 0; i < 18; i++) {
+        const drop = document.createElement('span');
+        drop.className = 'raindrop';
+        drop.textContent = '💧';
+        drop.style.left = `${Math.random() * 96}%`;
+        drop.style.animationDuration = `${1.8 + Math.random() * 1.8}s`;
+        drop.style.animationDelay = `${Math.random() * 2}s`;
+        rainLayer.appendChild(drop);
+      }
+    }
+
+    loadSavedPhotos();
+    initAmbientEffects();
+  </script>
+</body>
+</html>
